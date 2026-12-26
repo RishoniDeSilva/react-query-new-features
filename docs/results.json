@@ -1,0 +1,57 @@
+{
+  "measuredOn": "2026-12-23",
+  "setup": "next start (production build), Chromium, simulated latency 600 ms per request",
+  "chromium": "151.0.7922.34",
+  "ordersFirstLoad": {
+    "browserRequestsForFirstScreen": 0,
+    "otherBrowserRequests": [
+      "/api/orders?page=2"
+    ],
+    "note": "The one other request is the prefetch of page 2."
+  },
+  "compare": {
+    "plain": {
+      "requests": 7,
+      "loadingStatesShown": 7,
+      "loadingMs": 3080
+    },
+    "reactQuery": {
+      "requests": 3,
+      "loadingStatesShown": 4,
+      "loadingMs": 1240
+    }
+  },
+  "errorLab404": {
+    "default": {
+      "requests": 4,
+      "errorShownAfterMs": 9478
+    },
+    "wrong-field": {
+      "requests": 3,
+      "errorShownAfterMs": 4858
+    },
+    "fixed": {
+      "requests": 1,
+      "errorShownAfterMs": 625
+    }
+  },
+  "errorLab500": {
+    "default": {
+      "requests": 4,
+      "errorShownAfterMs": 9475
+    },
+    "wrong-field": {
+      "requests": 3,
+      "errorShownAfterMs": 4861
+    },
+    "fixed": {
+      "requests": 3,
+      "errorShownAfterMs": 4861
+    }
+  },
+  "optimisticUpdate": {
+    "newStatusOnScreenWithinMs": 55,
+    "rolledBackAfterMs": 862,
+    "note": "Times include Playwright polling, so they are upper bounds."
+  }
+}

@@ -1,0 +1,124 @@
+.lab {
+  display: grid;
+  gap: 24px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.column {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.column h2 {
+  font-size: 1.0625rem;
+}
+
+.summary {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  min-height: 4.5em;
+}
+
+.code {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  overflow-x: auto;
+}
+
+.idle {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.result {
+  display: grid;
+  gap: 10px;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-height: 14px;
+}
+
+.dots li {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cancelled);
+}
+
+.dots li[data-outcome='pending'] {
+  background: var(--request);
+}
+
+.dots li[data-outcome='failed'] {
+  background: var(--failed);
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: start;
+  gap: 24px;
+  margin: 0;
+}
+
+.numbers dt {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.numbers dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.message {
+  font-size: 0.9375rem;
+}
+
+.retrying {
+  color: var(--request);
+  font-size: 0.9375rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}

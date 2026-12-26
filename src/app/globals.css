@@ -1,0 +1,345 @@
+/*
+ * Colour carries one meaning across the app:
+ * blue = a request in flight, red = a request failed, grey = cancelled.
+ * Order statuses use the warm "coffee" tints, so they never read as network state.
+ */
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --ink: #1d2733;
+  --muted: #5b6878;
+  --line: #d5dbe2;
+  --line-strong: #b7c0cb;
+
+  --request: #2f6feb;
+  --request-soft: #e3ecfd;
+  --failed: #c8372d;
+  --failed-soft: #fbe9e7;
+  --cancelled: #8a94a3;
+
+  --roast-1: #f3ebe2;
+  --roast-2: #e7d5c1;
+  --roast-3: #6f4a2c;
+
+  --radius: 6px;
+  --dock-height: 44px;
+  --font-sans: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 2rem;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--request);
+  outline-offset: 2px;
+}
+
+/* Shell */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 0 32px;
+  height: 56px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-name {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 4px;
+}
+
+.site-link {
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-link:hover {
+  color: var(--ink);
+}
+
+.site-link[aria-current='page'] {
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 32px calc(var(--dock-height) + 220px);
+}
+
+.page-intro {
+  display: grid;
+  gap: 8px;
+  max-width: 68ch;
+  margin-bottom: 32px;
+}
+
+.page-intro p {
+  color: var(--muted);
+}
+
+/* Controls */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.button-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.button-quiet {
+  min-height: 30px;
+  padding: 0 10px;
+  background: transparent;
+  color: inherit;
+  border-color: transparent;
+  font-size: 0.875rem;
+}
+
+.button-quiet:hover {
+  border-color: currentColor;
+}
+
+/* Orders table, shared by the Orders page and the Compare page */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.table th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  padding: 0 12px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.table .numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.table tbody tr {
+  transition: opacity 150ms;
+}
+
+.table[data-placeholder='true'] tbody tr {
+  opacity: 0.45;
+}
+
+.row-link {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.row-link:hover {
+  text-decoration: underline;
+}
+
+/* Order status */
+
+.status {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.status[data-status='new'] {
+  border-color: var(--roast-2);
+  color: var(--roast-3);
+}
+
+.status[data-status='roasting'] {
+  background: var(--roast-2);
+  color: var(--roast-3);
+}
+
+.status[data-status='packed'] {
+  background: var(--roast-1);
+  color: var(--roast-3);
+}
+
+.status[data-status='shipped'] {
+  background: #e6e9ed;
+  color: var(--ink);
+}
+
+.status[data-status='delivered'] {
+  color: var(--muted);
+}
+
+.status[data-status='cancelled'] {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* Notices */
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border-left: 3px solid var(--failed);
+  background: var(--failed-soft);
+}
+
+.notice strong {
+  font-weight: 600;
+}
+
+.skeleton {
+  display: block;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #e4e8ed, #f1f3f6, #e4e8ed);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+  .table tbody tr {
+    transition: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 10px 16px;
+    gap: 4px 12px;
+  }
+  .site-header nav {
+    margin-left: -12px;
+  }
+  .site-name {
+    white-space: nowrap;
+  }
+  .page {
+    padding: 24px 16px calc(var(--dock-height) + 220px);
+  }
+  h1 {
+    font-size: 1.625rem;
+  }
+}
+
+.dev-note {
+  padding: 10px 14px;
+  border-left: 3px solid var(--request);
+  border-radius: var(--radius);
+  background: var(--request-soft);
+}
+
+.page-intro .dev-note {
+  color: var(--ink);
+}

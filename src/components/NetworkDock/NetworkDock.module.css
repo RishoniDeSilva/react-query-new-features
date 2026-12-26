@@ -1,0 +1,207 @@
+.dock {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  background: var(--ink);
+  color: #e8edf3;
+  font-size: 0.875rem;
+  box-shadow: 0 -6px 24px rgb(29 39 51 / 0.18);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  min-height: var(--dock-height);
+  padding: 6px 24px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle::after {
+  content: '▾';
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.75rem;
+}
+
+.dock[data-open='false'] .toggle::after {
+  transform: rotate(180deg);
+}
+
+.counts {
+  display: flex;
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.inFlight {
+  color: #8fb2ff;
+}
+
+.failed {
+  color: #ff9d94;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.control select {
+  font: inherit;
+  color: inherit;
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+.control select option {
+  color: var(--ink);
+}
+
+.control[data-down='true'] {
+  color: #ff9d94;
+  font-weight: 600;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 6px 24px 10px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.empty {
+  padding: 8px 0;
+  color: #9aa6b4;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 52px minmax(160px, 1fr) 110px 86px 64px minmax(80px, 220px);
+  align-items: center;
+  gap: 12px;
+  padding: 3px 0;
+}
+
+.method {
+  color: #9aa6b4;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.client {
+  color: #9aa6b4;
+  font-size: 0.8125rem;
+}
+
+.status,
+.ms {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.ms {
+  color: #9aa6b4;
+}
+
+.track {
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.06);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: #c9d3df;
+}
+
+.row[data-outcome='pending'] .fill {
+  background: var(--request);
+}
+
+.row[data-outcome='pending'] .status {
+  color: #8fb2ff;
+}
+
+.row[data-outcome='failed'] .fill {
+  background: var(--failed);
+}
+
+.row[data-outcome='failed'] .status {
+  color: #ff9d94;
+}
+
+.row[data-outcome='cancelled'] {
+  color: var(--cancelled);
+}
+
+.row[data-outcome='cancelled'] .fill {
+  background: var(--cancelled);
+}
+
+@media (max-width: 720px) {
+  .dock {
+    font-size: 0.8125rem;
+  }
+  .bar {
+    padding: 6px 16px;
+    gap: 4px 12px;
+  }
+  .controls {
+    margin-left: 0;
+    gap: 10px;
+  }
+  .control {
+    white-space: nowrap;
+  }
+  .control > span:first-child:not(:only-child) {
+    display: none;
+  }
+  .rows {
+    padding: 4px 16px 8px;
+    max-height: 76px;
+  }
+  .row {
+    grid-template-columns: 40px 1fr 56px 56px;
+  }
+  .client,
+  .track {
+    display: none;
+  }
+}
+
+.bar button {
+  white-space: nowrap;
+}
